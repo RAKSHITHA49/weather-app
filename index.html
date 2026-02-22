@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Alert App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="weather-animated-bg" class="weather-animated-bg cloudy" aria-hidden="true"></div>
+    <section id="auth-gate" class="auth-gate">
+      <div class="auth-card">
+        <h1 id="auth-title">Welcome to Weather App</h1>
+        <p id="auth-subtitle" class="auth-subtitle">
+          First time only: enter your name and email. Next time on this device, you start directly.
+        </p>
+
+        <form id="signup-form" class="auth-form">
+          <div id="name-group" class="auth-field-group">
+            <label for="signup-name">Full Name</label>
+            <input id="signup-name" type="text" placeholder="Enter your full name" required />
+          </div>
+          <div id="email-group" class="auth-field-group">
+            <label for="signup-email">Email</label>
+            <input id="signup-email" type="email" placeholder="Enter your email" required />
+          </div>
+
+          <button id="start-btn" type="submit">Start</button>
+        </form>
+      </div>
+    </section>
+
+    <main id="app-shell" class="app app-shell-hidden">
+      <header class="top-nav">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Weather Alert App</span>
+        </div>
+        <nav class="menu">
+          <a href="#hero-shell" data-target="hero-shell">Home</a>
+          <a href="#forecast-card" data-target="forecast-card">Forecast</a>
+          <a href="#alert-card" data-target="alert-card">Alerts</a>
+          <a href="#dashboard-grid" data-target="dashboard-grid">Dashboard</a>
+        </nav>
+      </header>
+
+      <section id="hero-shell" class="hero-shell">
+        <section class="hero-left card">
+          <p class="hero-kicker">Real-Time Weather Intelligence</p>
+          <h1 id="home-heading">Track Weather in Any Area with Smart Rain Notifications</h1>
+          <p class="hero-subtitle">
+            Find accurate weather for cities worldwide and get umbrella reminders before rain.
+          </p>
+
+          <form id="search-form" class="search-form">
+            <label for="city-input">Find Area / City</label>
+            <div class="search-row">
+              <input
+                id="city-input"
+                type="text"
+                placeholder="Try Hyderabad, London, Tokyo..."
+                required
+              />
+              <button type="submit">Search</button>
+              <button type="button" id="my-location-btn" class="secondary">
+                My Location
+              </button>
+            </div>
+          </form>
+
+          <div class="quick-cities">
+            <span>Trending:</span>
+            <button class="chip" data-city="New York">New York</button>
+            <button class="chip" data-city="London">London</button>
+            <button class="chip" data-city="Tokyo">Tokyo</button>
+            <button class="chip" data-city="Sydney">Sydney</button>
+            <button class="chip" data-city="Mumbai">Mumbai</button>
+          </div>
+        </section>
+
+        <section id="weather-card" class="card weather-card hidden">
+          <div class="weather-top">
+            <div class="current-main">
+              <h2 id="location-title">-</h2>
+              <p id="updated-at">-</p>
+              <p id="location-source" class="location-source hidden">Source: -</p>
+            </div>
+            <div class="temp-box">
+              <p id="current-temp">--°C</p>
+              <p id="current-desc">-</p>
+            </div>
+          </div>
+
+          <div class="mini-note">
+            <p>Live conditions with rain probability insights.</p>
+          </div>
+
+          <div class="weather-grid">
+            <div><strong>Humidity:</strong> <span id="humidity">-</span></div>
+            <div><strong>Wind:</strong> <span id="wind">-</span></div>
+            <div><strong>Rain chance:</strong> <span id="rain-chance">-</span></div>
+            <div><strong>Precipitation:</strong> <span id="precip">-</span></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="status-panel card">
+        <div id="status" class="status"></div>
+      </section>
+
+      <section id="dashboard-grid" class="dashboard-grid">
+
+        <section id="alert-card" class="card alert-card hidden">
+          <h3>Weather Notification</h3>
+          <p id="alert-message">-</p>
+          <div class="alert-actions">
+            <button id="enable-notifications-btn">Enable Browser Notifications</button>
+            <button id="check-alert-btn" class="secondary">Check Rain Alert Now</button>
+            <button id="send-email-alert-btn" class="secondary">Send Email Alert</button>
+          </div>
+        </section>
+
+        <section id="forecast-card" class="card forecast-card hidden">
+          <h3>5-Day Forecast</h3>
+          <div id="forecast-list" class="forecast-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

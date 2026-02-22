@@ -1,0 +1,9 @@
+{
+  "name": "weather-alert-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weather app with automatic email notifications",
+  "dependencies": {
+    "nodemailer": "latest"
+  }
+}
